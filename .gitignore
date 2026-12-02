@@ -6,6 +6,7 @@
 /storage/*.key
 /storage/pail
 /vendor
+/resources/views/customer/layouts/master-one-col.blade.php
 .env.backup
 .env.production
 .phpactor.json

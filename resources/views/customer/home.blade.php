@@ -266,6 +266,87 @@
     <div class="col-md-4">
         <section class="feedback-section sticky-top pb-4" style="top: 120px">
 
+
+            {{-- اخبار محلات --}}
+            @if($neighborhoodNews->isNotEmpty())
+
+            <div class="neighborhood-news-box shadow-sm rounded-3 mb-4 overflow-hidden">
+
+                {{-- عنوان باکس --}}
+                <div class="neighborhood-news-header d-flex align-items-center justify-content-between p-3">
+
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        اخبار محلات
+                    </h5>
+<!-- 
+                    <span class="badge bg-light text-danger">
+                        محلات بجنورد
+                    </span> -->
+
+                </div>
+
+                {{-- لیست اخبار --}}
+                <div class="p-3">
+
+                    @foreach($neighborhoodNews as $news)
+
+                    @php
+                        $thumbnail = null;
+
+                        if ($news->media_type === 'image') {
+                            $thumbnail = $news->media_path;
+                        } elseif ($news->media_type === 'video') {
+                            $thumbnail = $news->thumbnailVideo;
+                        }
+                    @endphp
+
+                    <a href="{{ route('customer.news.show', $news) }}"
+                    class="neighborhood-news-item d-flex align-items-center gap-3 text-decoration-none">
+
+                        {{-- تصویر خبر --}}
+                        <div class="neighborhood-news-image flex-shrink-0">
+
+                            <img
+                                src="{{ $thumbnail ? asset('storage/' . $thumbnail) : asset('assets/images/default.png') }}"
+                                alt="{{ $news->title }}"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='{{ asset('assets/images/default.png') }}';"
+                            >
+
+                        </div>
+
+                        {{-- اطلاعات خبر --}}
+                        <div class="flex-grow-1">
+
+                            <h6 class="neighborhood-news-title mb-2">
+                                {{ $news->title }}
+                            </h6>
+
+                            <div class="neighborhood-news-date small">
+                                <i class="far fa-clock me-1"></i>
+                                {{ jdate($news->published_at)->format('Y/m/d') }}
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                    @if(!$loop->last)
+                        <hr class="my-3">
+                    @endif
+
+                    @endforeach
+
+                </div>
+
+            </div>
+
+            @endif
+
+
+
+
             @foreach($messages as $message)
             @php
             $content = strip_tags($message->content);

@@ -62,6 +62,20 @@ class SiteComposer
     } else {
         $socials = []; // خالی نگه می‌داریم تا در view مشکلی ایجاد نشه
     }
-        $view->with(compact('sliders', 'leftSliderNews', 'bottomSliderNews', 'messages', 'setting', 'socials', 'categories'));
+
+
+
+    // اخبار محلات
+    $neighborhoodNews = News::with(['category', 'author'])
+        ->where('status', 1)
+        ->where('published_at', '<=', Carbon::now('Asia/Tehran'))
+        ->whereHas('category', function ($query) {
+            $query->where('title', 'اخبار محلات');
+        })
+        ->orderBy('published_at', 'desc')
+        ->take(3)
+        ->get();
+
+        $view->with(compact('sliders', 'leftSliderNews', 'bottomSliderNews', 'messages', 'setting', 'socials', 'categories', 'neighborhoodNews'));
     }
 }

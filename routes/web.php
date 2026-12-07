@@ -18,7 +18,7 @@ use App\Models\User;
 Route::get('/', [HomeController::class, 'home'])->name('customer.home');
 
 // صفحه یک دسته‌بندی خاص
-Route::get('/category/{category:title}', [CategoryController::class, 'show'])->name('customer.category.show');
+Route::get('/category/{category:slug}', [CategoryController::class, 'show'])->name('customer.category.show');
 
 // صفحه یک خبر خاص
 Route::get('/news/{news:title}', [NewsController::class, 'show'])->name('customer.news.show');

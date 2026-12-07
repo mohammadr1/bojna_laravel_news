@@ -279,7 +279,7 @@
                         <i class="fas fa-map-marker-alt me-2"></i>
                         اخبار محلات
                     </h5>
-<!-- 
+                    <!-- 
                     <span class="badge bg-light text-danger">
                         محلات بجنورد
                     </span> -->

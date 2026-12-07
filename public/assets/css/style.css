@@ -401,3 +401,90 @@ body {
 .page-sardabir > .justify-content-between{
 padding: 3px !important;
 }
+
+
+
+
+/* شروع اخبار محلات */
+
+/* Neighborhood News */
+.neighborhood-news-box {
+    background: #fff;
+    border: 1px solid #eee;
+    direction: rtl;
+    transition: box-shadow .3s ease;
+}
+
+.neighborhood-news-box:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,.08) !important;
+}
+
+.neighborhood-news-header {
+    background: #dc3545;
+    color: #fff;
+    border-bottom: 3px solid #c82333;
+}
+
+.neighborhood-news-header h5 {
+    font-size: 1.05rem;
+}
+
+.neighborhood-news-item {
+    color: #222;
+    transition: all .2s ease;
+}
+
+.neighborhood-news-item:hover .neighborhood-news-title {
+    color: #dc3545;
+}
+
+.neighborhood-news-image {
+    width: 100px;
+    height: 78px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.neighborhood-news-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+.neighborhood-news-item:hover img {
+    transform: scale(1.06);
+}
+
+.neighborhood-news-title {
+    font-size: .88rem;
+    font-weight: 700;
+    line-height: 1.8;
+    color: inherit;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color .2s ease;
+}
+
+.neighborhood-news-date {
+    color: #888;
+    font-size: .76rem;
+}
+
+/* Dark Mode */
+[data-bs-theme="dark"] .neighborhood-news-box {
+    background: #2c2f34;
+    border-color: #3b3e44;
+}
+
+[data-bs-theme="dark"] .neighborhood-news-item {
+    color: #f1f1f1;
+}
+
+[data-bs-theme="dark"] .neighborhood-news-box hr {
+    border-color: #666;
+}
+
+/* پایان اخبار محلات */
